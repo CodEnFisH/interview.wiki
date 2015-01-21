@@ -11,9 +11,22 @@ State transition: f[k, v] = min{f[k - v] + 1}, v belongs to range [1, k]
 
 # Code  
 ```Java
-int minJump(boolean[] stones){
-    int n = stones.length;
-    int[][] f = new int[n][n]; 
+int getMinJump(int pos, int v, boolean[] stones, int[][] f){
+    if(pos >= stones.length) return Integer.MAX_VALUE;
+    if(!stones[pos]){
+        f[pos][v] = Integer.MAX_VALUE;
+        return f[pos][v];
+    } 
+    if(f[pos][v] != -1) return f[pos][v];
+    int min = Integer.MAX_VALUE;
+    if(pos + speed < stones.length && stones[pos + v]){
+        min = Math.min(getMinJump(pos + v, stones, f), min);
+    }
+    if(pos + speed + 1 < stones.length && stones[pos + v + 1]){
+        min = Math.min(getMinJump(pos + v + 1, stones, f), min);
+    }
+    f[pos][v] = min == Integer.MAX_VALUE ? Integer.MAX_VALUE : min + 1;
+    return f[pos][v];
 }
 ```
 	
