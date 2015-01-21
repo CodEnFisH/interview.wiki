@@ -2,7 +2,10 @@
 http://www.fgdsb.com/2015/01/20/special-sorting/
 
 # Idea
-Linear scan and put the new element in appropriate position
+Linear scan and put the new element in appropriate position. 
+If fact there only __two__ cases that we need to reposition the element: 
+* a[i-2] < a[i-1] && a[i] > a[i-1]
+* a[i-2] > a[i-1] && a[i] < a[i-1]
 
 Code
 ```Java
