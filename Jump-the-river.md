@@ -7,7 +7,7 @@ Let f[k] be the minimum jumps to position k. Then the status f[k + 1...n-1] only
 
 At position k we have two options: either increase speed by 1 or keep the current speed, this add anther dimension to the problem, so the status becomes f[k, v], where v is the speed.
 
-State transition: f[k, v] = min{f[k - v] + 1}, v belongs to range [1, k]
+State transition: better to use recursive + memorization, since it might be harder to enum all possible v
 
 # Code  
 ```Java
