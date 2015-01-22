@@ -4,17 +4,9 @@ There is an array b[] of int from 1 to n. Given another array a[] of int, a[i] =
 # Idea
 Using BF, we can scan from last to first in a. Put the element in appropriate position according to how many elements are larger to the right. It's like insert sort. But it's O(n^2).
 
-The problem of this method is that we need linear time to put element to the right position. Instead, we can use BST to achieve log time order maintenance. So the optimized algo will be O(nlogn)
-
-Example:
-a = [2,0,1,0]. all elem set N = [1,2,3,4]
-a[0] = 2 means there are 2 larger, so its rank is 3 - 2 = 1 (in N), so it's 2, b[0] = 2; we remove the 1-st largest from N, N now is [1,3,4];
-a[1] = 0 remove the 0-largest from N, aka b[1] = 4; N = [1,3]
-a[2] = 1, remove the 1-th largest from N, 1, b[2] = 1,
-3 is left
+The problem of this method is that we need linear time to put element to the right position. Instead, we can use BST to achieve log time order maintenance. So the optimized algo will be O(nlogn).
   
-Now the only problem is to find a data structure to support fast removal of the k-th largest element.
-We can use a BST to do this by some augmentation. Keeping the size of the subtrees in each node will do the trick
+Now the only problem is to find a data structure to support "insert the k-th largest/smallest element into the tree" operation in logN time instead of linear time. Linear structure is not suitable, array requires moving data, link list requires linear time to access. We can use a BST with some augmentation. Keeping the size of the subtrees in each node will do the trick.
 
 # Code
 
