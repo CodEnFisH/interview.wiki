@@ -17,6 +17,7 @@ Now the only problem is to find a data structure to support fast removal of the 
 We can use a BST to do this by some augmentation. Keeping the size of the left subtree in each node will do the trick
 
 # Code
+
 '''Java
 class TreeNode {
     int val;
@@ -33,29 +34,6 @@ class TreeNode {
 class BST {
     TreeNode root;
     public BST(){
-    }
-    public void insert(int v){
-        if(root == null) root = new TreeNode(v);
-        else insertToNode(root, v);
-    }
-    public void insertToNode(TreeNode root, int v){
-        if(v <= root.val) {
-            if(root.left == null) {
-                root.left = new TreeNode(v);
-                root.leftSize = 1;
-            } else {
-                insertToNode(root.left, v);
-                root.leftSize++;
-            }
-        } else {
-            if(root.right == null){
-                root.right = new TreeNode(v);
-                root.rightSize = 1;
-            } else {
-                insertToNode(root.right, v);
-                root.rightSize++;
-            }
-        }
     }
 
     // insert the k-th smallest element into the bst
@@ -94,13 +72,7 @@ class BST {
             root.leftSize++;
         }
     }
-    /*
-    public void printAll(){
-        StringBuffer buf = new StringBuffer();
-        dfs(root, buf);
-        System.out.println(buf.toString());
-    }
-    */
+
     public void dfs(TreeNode root, LinkedList<Integer> result){
         if(root == null) return;
         dfs(root.left, result);
