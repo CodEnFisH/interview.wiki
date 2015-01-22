@@ -14,7 +14,7 @@ a[2] = 1, remove the 1-th largest from N, 1, b[2] = 1,
 3 is left
   
 Now the only problem is to find a data structure to support fast removal of the k-th largest element.
-We can use a BST to do this by some augmentation. Keeping the size of the left subtree in each node will do the trick
+We can use a BST to do this by some augmentation. Keeping the size of the subtrees in each node will do the trick
 
 # Code
 
