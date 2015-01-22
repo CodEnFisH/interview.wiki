@@ -18,7 +18,7 @@ We can use a BST to do this by some augmentation. Keeping the size of the left s
 
 # Code
 
-'''Java
+```Java
 class TreeNode {
     int val;
     TreeNode left, right;
@@ -97,4 +97,4 @@ public class RecoverCounterArray {
         System.out.println(Arrays.toString(b));
     }
 }
-'''
+```
