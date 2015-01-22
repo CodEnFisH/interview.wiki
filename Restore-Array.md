@@ -1,4 +1,5 @@
 # Problem
+[Source](http://www.mitbbs.com/article_t/JobHunting/32856675.html)
 There is an array b[] of int from 1 to n. Given another array a[] of int, a[i] = num of larger elements than b[i] on the right of idx i in array b. Restore the array b.
 
 # Idea
